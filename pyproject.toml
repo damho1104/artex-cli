@@ -1,0 +1,38 @@
+[project]
+name = "artex-cli"
+version = "0.1.0"
+description = "Artex를 터미널과 Claude에서 쓰는 CLI"
+readme = "README.md"
+authors = [
+    { name = "damho.lee" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+artex = "artex_cli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["artex.spec"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# PyInstaller 산출물
+build/
+dist/
+
+# 로컬 도구 상태
+.omc/
+.DS_Store
+
+# 취약점 내보내기 기본 파일 이름
+findings-*
