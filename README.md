@@ -1,6 +1,6 @@
 # artex-cli
 
-`artex`는 Artex 서버의 모의해킹 작업과 취약점을 터미널에서 다루는 명령이다. Claude Code에서 쓰는 스킬도 들어 있다.
+`artex`는 Artex 서버의 모의해킹 작업과 취약점을 터미널에서 다루는 명령이다. Claude Code, Codex, Antigravity에서 쓰는 스킬도 들어 있다.
 
 [Artex](https://github.com/jiwoochris/artex-global) `0.3.15-global.1`에 맞춰 만들었다. 다른 버전에서는 동작이 다를 수 있다.
 
@@ -98,24 +98,44 @@ artex finding retests 34                            # 재검증 결과 조회
 
 시간 초과로 실패했으면 이미 처리됐을 수 있다. 다시 실행하기 전에 `task list`나 `finding retests`로 확인한다.
 
-## Claude Code 스킬 설치
+## 스킬 설치
 
-스킬은 설치된 `artex` 명령을 실행한다. 먼저 위의 설치와 로그인을 마친다.
+스킬을 넣으면 "artex 취약점 목록", "critical 취약점 뭐 있어", "artex 보고서 뽑아줘"처럼 말로 요청할 수 있다. 스킬은 설치된 `artex` 명령을 실행하므로 먼저 위의 설치와 로그인을 마친다.
 
-한 번 써 보려면 저장소 폴더에서 플러그인 폴더를 지정해 실행한다.
+세 도구가 같은 스킬을 쓰고 넣는 폴더만 다르다. 명령은 모두 저장소 폴더에서 실행한다. 스킬이 바뀌면 `git pull` 뒤에 같은 명령을 다시 실행한다.
 
-```bash
-claude --plugin-dir ./plugin
-```
-
-계속 쓰려면 저장소 폴더에서 스킬 폴더를 복사한다.
+### Claude Code
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R plugin/skills/artex ~/.claude/skills/
 ```
 
-"artex 취약점 목록", "critical 취약점 뭐 있어", "artex 보고서 뽑아줘"처럼 요청하면 된다.
+새 세션에서 `/artex`가 보이면 된 것이다.
+
+### Codex
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R plugin/skills/artex ~/.agents/skills/
+```
+
+`/skills` 목록에 `artex`가 보이면 된 것이다. 안 보이면 Codex를 다시 시작한다. `$artex`로 직접 부를 수도 있다.
+
+Codex는 기본 설정에서 명령을 네트워크가 막힌 샌드박스 안에서 실행한다. 그 안에서는 `artex`가 `semctl: Operation not permitted` 같은 오류로 실패하므로, 샌드박스 밖에서 실행해도 되는지 물으면 승인한다.
+
+### Antigravity
+
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -R plugin/skills/artex ~/.gemini/config/skills/
+```
+
+앱, IDE, CLI(`agy`)가 모두 이 폴더를 읽는다. CLI에서는 새 대화를 열거나 `/skills reload`를 실행한 뒤 `/artex`로 부르고, IDE에서는 에이전트 패널의 Customizations 메뉴에서 확인한다.
+
+### 자동 승인 주의
+
+세 도구 모두에서 `artex` 전체를 "항상 허용"으로 두지 않는다. `task create`처럼 실제 공격 트래픽을 보내는 명령까지 묻지 않고 실행된다. `artex finding list`처럼 조회 명령만 허용한다.
 
 ## 종료 코드
 

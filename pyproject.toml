@@ -1,7 +1,7 @@
 [project]
 name = "artex-cli"
 version = "0.1.0"
-description = "Artex를 터미널과 Claude에서 쓰는 CLI"
+description = "Artex를 터미널과 AI 에이전트에서 쓰는 CLI"
 readme = "README.md"
 authors = [
     { name = "damho.lee" }

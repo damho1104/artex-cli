@@ -13,7 +13,8 @@ description: Artex 서버의 모의해킹 작업과 발견된 취약점을 artex
 - 취약점은 `finding list`부터 본다. 증거와 보고서는 길기 때문에 필요한 건만 `finding show ID`로 연다.
 - ID는 양의 정수다. 발견 ID와 작업 ID는 서로 다른 번호다. 발견 ID는 `finding list`의 `id`, 작업 ID는 `task list`의 ID나 발견의 `task_id`를 쓴다.
 - 조회를 요청받았으면 조회만 한다.
-- `artex` MCP 도구가 함께 보여도 Bash로 `artex` 명령을 실행한다. MCP 도구에는 실제 공격을 보내기 전에 확인하는 단계가 없다.
+- `artex` MCP 도구가 함께 보여도 셸에서 `artex` 명령을 실행한다. MCP 도구에는 실제 공격을 보내기 전에 확인하는 단계가 없다.
+- 명령을 샌드박스 안에서 실행하는 도구(Codex 등)에서는 `artex`를 샌드박스 밖에서 실행하도록 승인을 요청한다. 안에서는 `semctl: Operation not permitted`나 네트워크 오류로 실패한다. 이 오류를 서버 장애나 로그인 문제로 보고하지 않는다.
 
 ## 절차
 
