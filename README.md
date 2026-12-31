@@ -222,13 +222,22 @@ uv run ruff format --check
 
 ### 버전 올리기
 
-CLI나 스킬을 고쳐 푸시할 때는 버전을 올린다. 번호가 그대로면 Claude Code가 플러그인을 업데이트하지 않는다.
+CLI나 스킬을 고쳐 푸시할 때는 버전을 올리고 **반드시 태그를 붙인다**. 번호가 그대로면 Claude Code가 플러그인을 업데이트하지 않는다.
 
-```bash
-uv version --bump patch
-```
+1. 번호를 올린다. `plugin/.claude-plugin/plugin.json`의 `version`도 같은 번호로 고친다. 두 번호가 다르면 테스트가 실패한다.
 
-`plugin/.claude-plugin/plugin.json`의 `version`도 같은 번호로 고친다. 두 번호가 다르면 테스트가 실패한다. Releases의 Mac용 파일도 새로 빌드해 올린다.
+   ```bash
+   uv version --bump patch
+   ```
+
+2. 테스트를 통과하면 커밋하고 `v버전` 태그를 붙여 함께 푸시한다.
+
+   ```bash
+   git tag "v$(uv version --short)"
+   git push origin main "v$(uv version --short)"
+   ```
+
+3. 아래처럼 Mac용 파일을 새로 빌드해 같은 태그의 Release에 `artex-macos-arm64`라는 이름으로 올린다. 이름이 다르면 README의 설치 명령이 동작하지 않는다.
 
 ### 실행 파일 만들기
 
