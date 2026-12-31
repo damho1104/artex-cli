@@ -1,0 +1,16 @@
+{
+  "name": "artex-cli",
+  "owner": {
+    "name": "damho.lee"
+  },
+  "metadata": {
+    "description": "Artex를 터미널과 AI 에이전트에서 쓰는 도구"
+  },
+  "plugins": [
+    {
+      "name": "artex",
+      "source": "./plugin",
+      "description": "artex 명령으로 Artex의 작업과 취약점을 조회하고, 요청받은 테스트와 재검증을 실행한다."
+    }
+  ]
+}

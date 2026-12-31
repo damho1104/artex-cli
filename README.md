@@ -100,38 +100,50 @@ artex finding retests 34                            # 재검증 결과 조회
 
 ## 스킬 설치
 
-스킬을 넣으면 "artex 취약점 목록", "critical 취약점 뭐 있어", "artex 보고서 뽑아줘"처럼 말로 요청할 수 있다. 스킬은 설치된 `artex` 명령을 실행하므로 먼저 위의 설치와 로그인을 마친다.
+스킬을 넣으면 "artex 취약점 목록", "critical 취약점 뭐 있어", "artex 보고서 뽑아줘"처럼 말로 요청할 수 있다. 이 저장소가 마켓플레이스라서 저장소를 받지 않아도 아래 명령만으로 설치된다.
 
-세 도구가 같은 스킬을 쓰고 넣는 폴더만 다르다. 명령은 모두 저장소 폴더에서 실행한다. 스킬이 바뀌면 `git pull` 뒤에 같은 명령을 다시 실행한다.
+스킬은 `artex` 명령을 실행한다. 명령은 함께 설치되지 않으므로 먼저 위의 설치와 로그인을 마친다.
 
 ### Claude Code
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -R plugin/skills/artex ~/.claude/skills/
+claude plugin marketplace add damho1104/artex-cli
+claude plugin install artex@artex-cli
 ```
 
-새 세션에서 `/artex`가 보이면 된 것이다.
+업데이트한 뒤에는 새 세션을 연다.
+
+```bash
+claude plugin marketplace update artex-cli
+claude plugin update artex@artex-cli
+```
 
 ### Codex
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -R plugin/skills/artex ~/.agents/skills/
+codex plugin marketplace add damho1104/artex-cli
+codex plugin add artex@artex-cli
 ```
 
-`/skills` 목록에 `artex`가 보이면 된 것이다. 안 보이면 Codex를 다시 시작한다. `$artex`로 직접 부를 수도 있다.
+업데이트:
+
+```bash
+codex plugin marketplace upgrade artex-cli
+```
 
 Codex는 기본 설정에서 명령을 네트워크가 막힌 샌드박스 안에서 실행한다. 그 안에서는 `artex`가 `semctl: Operation not permitted` 같은 오류로 실패하므로, 샌드박스 밖에서 실행해도 되는지 물으면 승인한다.
 
 ### Antigravity
 
+마켓플레이스를 따로 추가하지 않고 저장소 주소로 바로 설치한다. 업데이트할 때도 같은 명령을 다시 실행한다.
+
 ```bash
-mkdir -p ~/.gemini/config/skills
-cp -R plugin/skills/artex ~/.gemini/config/skills/
+agy plugin install https://github.com/damho1104/artex-cli
 ```
 
-앱, IDE, CLI(`agy`)가 모두 이 폴더를 읽는다. CLI에서는 새 대화를 열거나 `/skills reload`를 실행한 뒤 `/artex`로 부르고, IDE에서는 에이전트 패널의 Customizations 메뉴에서 확인한다.
+### 설치 확인
+
+`claude plugin list`, `codex plugin list`, `agy plugin list`에 `artex`가 보이면 된 것이다. 이미 열려 있던 세션에는 나타나지 않을 수 있으니 새 세션을 연다.
 
 ### 자동 승인 주의
 
