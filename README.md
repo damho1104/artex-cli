@@ -180,6 +180,16 @@ uv run ruff format --check
 
 실행할 때는 Python 표준 라이브러리만 쓴다. 테스트는 가짜 서버를 쓰며 실제 Artex에 접속하지 않는다.
 
+### 버전 올리기
+
+CLI나 스킬을 고쳐 푸시할 때는 버전을 올린다. 번호가 그대로면 Claude Code가 플러그인을 업데이트하지 않는다.
+
+```bash
+uv version --bump patch
+```
+
+`plugin/.claude-plugin/plugin.json`의 `version`도 같은 번호로 고친다. 두 번호가 다르면 테스트가 실패한다.
+
 ### 실행 파일 만들기
 
 uv를 쓸 수 없는 PC에는 PyInstaller로 만든 파일 하나를 줄 수 있다.

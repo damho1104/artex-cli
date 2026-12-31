@@ -14,8 +14,9 @@ def test_marketplace_points_to_the_plugin():
     plugin = json.loads((folder / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     assert plugin["name"] == entry["name"]
     assert (folder / "skills/artex/SKILL.md").is_file()
-    # 버전을 적어 두면 번호를 올리기 전까지 Claude Code가 스킬 변경을 받지 않는다.
-    assert "version" not in plugin
+    # Claude Code는 이 번호가 바뀌어야 플러그인을 업데이트한다. CLI와 함께 올린다.
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert plugin["version"] == project["version"]
     assert "version" not in entry
 
 
