@@ -1,6 +1,6 @@
 {
   "name": "artex",
-  "description": "artex 명령으로 Artex의 작업과 취약점을 조회하고, 요청받은 테스트와 재검증을 실행한다.",
+  "description": "artex 명령으로 Artex의 작업과 취약점을 조회하고, 요청받은 테스트와 재검증을 실행한다. 처음 쓸 때 uv와 artex 명령을 설치한다.",
   "author": {
     "name": "damho.lee"
   }
