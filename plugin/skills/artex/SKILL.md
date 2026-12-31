@@ -19,10 +19,30 @@ description: Artex 서버의 모의해킹 작업과 발견된 취약점을 artex
 ## 절차
 
 1. `artex status`로 설치와 로그인을 확인한다.
-   - 명령을 찾을 수 없으면 `artex` 명령이 설치돼 있지 않다고 알리고 https://github.com/damho1104/artex-cli 의 README를 안내한다.
+   - 명령을 찾을 수 없으면 아래 "설치"대로 한다.
    - 종료 코드가 3이면 아래 "로그인"대로 한다.
 2. 필요한 명령을 실행한다.
 3. 결과를 보고한다.
+
+## 설치
+
+`artex` 명령을 찾을 수 없을 때만 한다. 이 PC에 프로그램을 설치하는 일이므로 uv와 `artex`를 설치하겠다고 먼저 알리고, 사용자가 좋다고 하면 진행한다. 샌드박스 안에서는 실패하므로 밖에서 실행하도록 승인을 요청한다.
+
+1. `~/.local/bin/artex --version`이 되면 이미 설치된 것이다. 3번으로 간다.
+2. 설치한다. uv가 이미 있으면 첫 줄은 건너뛴다. Python은 uv가 받는다.
+
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   PATH="$HOME/.local/bin:$PATH" uv tool install git+https://github.com/damho1104/artex-cli
+   ```
+
+   Windows에서는 첫 줄 대신 `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`를 쓴다.
+3. uv가 원래 있던 PC라면 `uv tool update-shell`도 실행한다(PATH를 앞에 붙이지 않는다). 새 터미널에서 `artex`를 찾게 해 준다. 지금 세션에서 `artex`를 못 찾으면 `~/.local/bin/artex`로 실행한다.
+4. "로그인"으로 간다. 사용자에게 터미널을 **새로 열어** `artex login`을 실행해 달라고 한다.
+
+설치에 실패하면 오류를 그대로 알리고 https://github.com/damho1104/artex-cli 의 README를 안내한다. 다른 곳에서 받거나 `sudo`를 쓰지 않는다.
+
+사용자가 업데이트를 요청하면 `uv tool upgrade artex-cli`를 실행한다.
 
 ## 로그인
 

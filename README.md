@@ -6,26 +6,35 @@
 
 ## 설치
 
-[uv](https://docs.astral.sh/uv/)가 필요하다. 저장소를 받아 실행 파일을 만든다. Python 3.13은 uv가 알아서 받는다.
+[uv](https://docs.astral.sh/uv/)로 설치한다. Python은 따로 깔지 않아도 된다. 맞는 버전이 없으면 uv가 받는다.
+
+uv가 없으면 먼저 설치하고 터미널을 새로 연다.
 
 ```bash
-git clone https://github.com/damho1104/artex-cli.git
-cd artex-cli
-uv sync
-uv run pyinstaller --noconfirm --clean artex.spec
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-만들어진 `dist/artex`(Windows는 `dist\artex.exe`)를 PATH에 있는 폴더로 복사한다.
+Windows에서는 이 명령을 쓴다.
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+`artex`를 설치한다.
 
 ```bash
-mkdir -p ~/.local/bin
-cp dist/artex ~/.local/bin/
+uv tool install git+https://github.com/damho1104/artex-cli
 artex --version
 ```
 
-`artex` 명령을 찾을 수 없다고 나오면 `~/.local/bin`이 PATH에 없는 것이다. zsh라면 `~/.zshrc`에 `export PATH="$HOME/.local/bin:$PATH"`를 추가하고 터미널을 새로 연다.
+`artex` 명령을 찾을 수 없다고 나오면 `uv tool update-shell`을 실행하고 터미널을 새로 연다.
 
-실행 파일은 빌드한 OS와 CPU에서만 동작한다. 플랫폼마다 한 번씩 빌드한다. 실행하는 PC에는 Python이 없어도 된다. 지금까지 macOS(Apple Silicon)에서만 확인했고, Linux와 Windows에서는 아직 실행해 보지 않았다.
+```bash
+uv tool upgrade artex-cli      # 업데이트
+uv tool uninstall artex-cli    # 삭제
+```
+
+지금까지 macOS(Apple Silicon)에서만 확인했고, Linux와 Windows에서는 아직 실행해 보지 않았다.
 
 ## 첫 로그인
 
@@ -102,7 +111,7 @@ artex finding retests 34                            # 재검증 결과 조회
 
 스킬을 넣으면 "artex 취약점 목록", "critical 취약점 뭐 있어", "artex 보고서 뽑아줘"처럼 말로 요청할 수 있다. 이 저장소가 마켓플레이스라서 저장소를 받지 않아도 아래 명령만으로 설치된다.
 
-스킬은 `artex` 명령을 실행한다. 명령은 함께 설치되지 않으므로 먼저 위의 설치와 로그인을 마친다.
+스킬은 `artex` 명령을 실행한다. 명령이 없으면 에이전트가 설치해도 되는지 묻고 uv와 `artex`를 설치한다. 로그인은 직접 터미널에서 `artex login`으로 한다.
 
 ### Claude Code
 
@@ -131,7 +140,7 @@ codex plugin add artex@artex-cli
 codex plugin marketplace upgrade artex-cli
 ```
 
-Codex는 기본 설정에서 명령을 네트워크가 막힌 샌드박스 안에서 실행한다. 그 안에서는 `artex`가 `semctl: Operation not permitted` 같은 오류로 실패하므로, 샌드박스 밖에서 실행해도 되는지 물으면 승인한다.
+Codex는 기본 설정에서 명령을 네트워크가 막힌 샌드박스 안에서 실행한다. 그 안에서는 설치와 `artex` 실행이 모두 실패하므로, 샌드박스 밖에서 실행해도 되는지 물으면 승인한다.
 
 ### Antigravity
 
@@ -170,3 +179,13 @@ uv run ruff format --check
 ```
 
 실행할 때는 Python 표준 라이브러리만 쓴다. 테스트는 가짜 서버를 쓰며 실제 Artex에 접속하지 않는다.
+
+### 실행 파일 만들기
+
+uv를 쓸 수 없는 PC에는 PyInstaller로 만든 파일 하나를 줄 수 있다.
+
+```bash
+uv run pyinstaller --noconfirm --clean artex.spec
+```
+
+`dist/artex`(Windows는 `dist\artex.exe`)가 만들어진다. 빌드한 OS와 CPU에서만 동작하므로 플랫폼마다 따로 빌드한다. 서명하지 않은 파일이라 브라우저로 받으면 macOS가 막을 수 있다.
