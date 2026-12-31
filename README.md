@@ -1,6 +1,15 @@
 # artex-cli
 
-[Artex](https://github.com/jiwoochris/artex-global) 서버의 모의해킹 작업과 취약점을 브라우저 없이 다루는 도구다. 두 가지 방법으로 쓸 수 있다.
+이미 구축된 [Artex](https://github.com/jiwoochris/artex-global) 서버에 연결해, 모의해킹 작업과 취약점을 브라우저 없이 다루는 CLI다.
+
+> [!IMPORTANT]
+> **Artex 서버가 먼저 설치되어 돌고 있어야 한다.**
+> 이 도구는 Artex에 연결만 한다. Artex를 설치해 주거나 대신하지 않으며, 서버가 없으면 아무것도 할 수 없다.
+>
+> - 서버가 없으면 [Artex 저장소](https://github.com/jiwoochris/artex-global)의 안내대로 먼저 구축한다.
+> - 서버가 있으면 이 PC에서 접속되는 **Artex 주소**와 **비밀번호**를 준비한다.
+
+두 가지 방법으로 쓸 수 있다.
 
 | 방법 | 이렇게 쓴다 | 준비 |
 | --- | --- | --- |
